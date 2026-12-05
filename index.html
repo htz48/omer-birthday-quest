@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Une mission pour Ömer ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#491326,#100910 70%);color:#f8e9ed;font-family:Georgia,serif;min-height:100vh}
+header,footer{text-align:center;padding:18px;color:#d4a0ad;font:11px Arial;letter-spacing:3px}
+main{max-width:850px;margin:25px auto;padding:15px}
+section{display:none;animation:fade .5s}
+section.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(38px,8vw,68px);line-height:1.1}
+h1 em{color:#dc879c;font-style:normal}
+h2{font-size:clamp(28px,6vw,42px);color:#edc4cd}
+.eyebrow{font:11px Arial;letter-spacing:2px;color:#d58b9b}
+p{line-height:1.7}
+button{background:#681b32;color:#fff0f3;border:1px solid #b66b7d;padding:12px 16px;margin:5px;border-radius:4px;cursor:pointer}
+button:disabled{opacity:.35}
+.primary{background:linear-gradient(130deg,#a52d4c,#541329);padding:15px 22px}
+.paper,.puzzle{background:#1b111a;border:1px solid #80505d;border-radius:5px;padding:18px;margin:18px 0}
+.paper{border-color:#b08b65}
+input,textarea{background:#0d090e;border:1px solid #875361;color:white;padding:12px;margin:7px 3px;border-radius:3px;font:16px Georgia;max-width:100%}
+textarea{display:block;width:100%;min-height:75px}
+label{display:block;margin-top:12px;color:#edc5ce}
+.cipher{font-family:monospace;color:#f0d397;overflow-wrap:anywhere;line-height:1.8}
+.tiny{font:11px Arial;letter-spacing:2px;color:#bd8996}
+.msg{color:#edc77e;min-height:20px}
+.grid{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}
+.grid button{min-width:55px;min-height:48px;font-size:19px}
+.symbol{width:62px;height:62px;font-size:27px}
+.symbol.found,.hit{background:#8c344c;color:#ffe3a2}
+.lights span{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#30232a;margin:5px}
+.lights .on{background:#f5d16e;color:#321b10;box-shadow:0 0 18px #f5c75b}
+.portraits button{width:calc(33.3% - 8px);min-height:90px;background:linear-gradient(145deg,#55313c,#171019)}
+.photo{border:1px dashed #c18b91;min-height:150px;display:grid;place-items:center;text-align:center;padding:20px;color:#d7aeb7;margin:15px 0}
+hr{border-color:#65404b}
+</style>
+</head>
+<body>
+<header>✦ ARCHIVE PERSONNELLE — CONFIDENTIELLE ✦</header>
+<main>
+
+<section id="home" class="active">
+<div class="eyebrow">TRANSMISSION ENTRANTE — 06.12</div>
+<h1>UNE MISSION<br><em>POUR ÖMER ❤️</em></h1>
+<p>Certaines rencontres ne sont pas le fruit du hasard… Un commentaire, un message, deux inconnus. Et une histoire que personne n'avait prévue.</p>
+<p style="font-size:55px;color:#d65d7b">♥</p>
+<button class="primary" onclick="go('c1')">ACCEPTER LA MISSION</button>
+<p class="tiny">AGENT ÖMER · ACCÈS PERSONNEL</p>
+</section>
+
+<section id="c1">
+<div class="eyebrow">CHAPITRE 01 / LE DOSSIER CONFIDENTIEL</div>
+<h2>Le bureau d'enquête</h2>
+<p>Agent, six symboles sont dissimulés dans ce dossier. Retrouvez-les, puis entrez les chiffres dans l'ordre du protocole.</p>
+<div class="paper"><b>PROTOCOLE DE DÉCRYPTAGE</b><p>♥ → ★ → ◆ → ☾ → ♧ → ✚</p></div>
+<div class="grid" id="symbols"></div>
+<p>Symboles retrouvés : <b id="found">0 / 6</b></p>
+<div class="paper">
+<b>CODE DU DOSSIER</b>
+<p class="cipher" id="digits">_ _ _ _ _ _</p>
+<input id="code1" maxlength="6" inputmode="numeric" placeholder="Code à 6 chiffres">
+<button onclick="check1()">Valider</button>
+<p id="msg1" class="msg"></p>
+</div>
+</section>
+
+<section id="c2">
+<div class="eyebrow">CHAPITRE 02 / TRANSMISSION INTERCEPTÉE</div>
+<h2>Les archives chiffrées</h2>
+<p>Retrouvez les méthodes de décryptage et restaurez les trois transmissions.</p>
+<div class="paper"><b>DOSSIER 01 — CLÉ DES VOYELLES</b><p>A = △ &nbsp; E = ♡ &nbsp; I = ◇ &nbsp; O = ☾ &nbsp; U = ✦</p><p>Les consonnes restent normales dans le premier message.</p></div>
+
+<div class="puzzle">
+<b>TRANSMISSION 1</b>
+<p class="cipher">C♡ Q✦♡ V☾✦S CH♡RCH♡Z N'♡ST P△S C△CH♡ D△NS L♡S ☾BJ♡TS M△◇S D△NS L♡S D♡T△◇LS Q✦♡ P♡RS☾NN♡ N♡ PR♡ND L♡ T♡MPS D'☾BS♡RV♡R.</p>
+<input id="a21" placeholder="Votre réponse">
+<button onclick="answer('a21','ce que vous cherchez nest pas cache dans les objets mais dans les details que personne ne prend le temps dobserver','m21','p21')">Déchiffrer</button>
+<p id="m21" class="msg"></p>
+</div>
+
+<div class="paper">
+<b>DOSSIER 04 — TABLE DE CONVERSION</b>
+<p>Format attendu : JJMMYY</p>
+<p>Indice : une date importante.</p>
+<input id="date" maxlength="6" placeholder="JJMMYY">
+<button onclick="unlock()">Déverrouiller</button>
+<p id="dateMsg" class="msg"></p>
+<div id="table" hidden>A=01 · B=02 · C=03 · D=04 · E=05 · F=06 · G=07 · H=08 · I=09 · J=10 · K=11 · L=12 · M=13 · N=14 · O=15 · P=16 · Q=17 · R=18 · S=19 · T=20 · U=21 · V=22 · W=23 · X=24 · Y=25 · Z=26</div>
+</div>
+
+<div class="puzzle">
+<b>TRANSMISSION 2</b>
+<p class="cipher">04♡✦24 / ◇1403☾1414✦19 / 16♡✦22♡1420 / 04♡22♡14◇18 / ✦14♡ / ♡22◇04♡1403♡</p>
+<input id="a22" placeholder="Votre réponse">
+<button onclick="answer('a22','deux inconnus peuvent devenir une evidence','m22','p22')">Déchiffrer</button>
+<p id="m22" class="msg"></p>
+</div>
+
+<div class="puzzle">
+<b>TRANSMISSION 3</b>
+<p class="cipher">12♡ / 08△19△1804 / 14☾✦19 / △ / 18♡✦14◇19 / 13△◇19 / 03♡1920 / △ / 14☾✦19 / 04♡0318◇18♡ / 12△ / 19✦◇20♡</p>
+<input id="a23" placeholder="Votre réponse">
+<button onclick="answer('a23',\"le hasard nous a reunis mais cest a nous decrire la suite\",'m23','p23')">Déchiffrer</button>
+<p id="m23" class="msg"></p>
+</div>
+<button class="primary" id="next2" disabled onclick="go('c3')">Accéder au chapitre 3</button>
+</section>
+
+<section id="c3">
+<div class="eyebrow">CHAPITRE 03 / LA SALLE DES MÉCANISMES</div>
+<h2>Réactivez la machine</h2>
+<div class="puzzle">
+<b>1. LES ENGRENAGES</b>
+<p>Placez les engrenages dans les emplacements A à E.</p>
+<p>Le 02 est au centre. Le 03 est juste à sa gauche. Le 04 est juste à sa droite. Le 01 est en première position.</p>
+<div id="slots" class="grid"></div>
+<div id="pieces" class="grid"></div>
+<button onclick="checkGears()">Vérifier</button>
+<p id="gearMsg" class="msg"></p>
+</div>
+<div class="puzzle">
+<b>2. LES SÉQUENCES OUBLIÉES</b>
+<p>Indice : observez ce qui se répète… et ce qui se transforme.</p>
+<p class="cipher">▲ ◆ ● ◆ ▲ ?</p>
+<input id="s1" placeholder="Symbole manquant">
+<p class="cipher">▲ · ●● · ◆◆◆ · ▲▲▲▲ · ?</p>
+<input id="s2" placeholder="Symboles manquants">
+<button onclick="checkSeq()">Valider</button>
+<p id="seqMsg" class="msg"></p>
+</div>
+<div class="puzzle">
+<b>3. LA MATRICE</b>
+<pre class="cipher">▲   | ●●  | ◆◆◆
+●●● | ◆   | ▲▲
+◆◆  | ▲▲▲ | ?</pre>
+<p>Quel élément manque ?</p>
+<div class="grid" id="choices"></div>
+<p id="matrixMsg" class="msg"></p>
+</div>
+<div class="puzzle">
+<b>4. LE CIRCUIT OUBLIÉ</b>
+<p>Chaque interrupteur active deux lumières. Allumez les six en même temps.</p>
+<div class="lights" id="lamps"></div>
+<div class="grid" id="switches"></div>
+<p id="lightMsg" class="msg"></p>
+</div>
+<button class="primary" id="next3" disabled onclick="go('c4')">Ouvrir la porte secrète</button>
+</section>
+
+<section id="c4">
+<div class="eyebrow">CHAPITRE 04 / LA MAISON DES ILLUSIONS</div>
+<h2>Le manoir aux reflets</h2>
+<p>Dans cette demeure, rien n'est exactement ce qu'il paraît.</p>
+<div class="puzzle">
+<b>1. LE MIROIR INVERSÉ</b>
+<p class="cipher">« .TELFER EL ERÈIRRED EHCAC ES ÉTIRÉV AL »</p>
+<p>Retrouvez la phrase en la lisant à l'envers.</p>
+<input id="mirror" placeholder="Phrase secrète">
+<button onclick="mirrorCheck()">Valider</button>
+<p id="mirrorMsg" class="msg"></p>
+<p>Les lettres encerclées forment un mot-clé : C · L · E</p>
+<input id="key" placeholder="Mot-clé">
+<button onclick="keyCheck()">Ouvrir le passage</button>
+<p id="keyMsg" class="msg"></p>
+</div>
+<div class="puzzle">
+<b>2. LA GALERIE DES OUBLIÉS</b>
+<p>Quatre portraits cachent une anomalie. Cliquez sur les cadres concernés. Deux portraits sont normaux.</p>
+<div class="portraits grid" id="portraits"></div>
+<p>Chiffres retrouvés : <b id="portraitDigits">_ _ _ _</b></p>
+<input id="portraitCode" maxlength="4" placeholder="Code à 4 chiffres">
+<button onclick="portraitCheck()">Valider</button>
+<p id="portraitMsg" class="msg"></p>
+</div>
+<div class="puzzle">
+<b>3. LA CHAMBRE DES REFLETS</b>
+<p>Faites tourner les quatre miroirs pour guider le rayon vers la serrure. Cliquez sur chaque miroir pour le tourner.</p>
+<div class="grid" id="mirrors"></div>
+<p id="laserMsg" class="msg"></p>
+</div>
+<div class="paper">
+<b>ARCHIVE PERSONNELLE — CONFIDENTIELLE</b>
+<p>DATE DE CRÉATION : 08.08.26</p>
+<p>STATUT : À NE JAMAIS OUBLIER</p>
+<div class="photo">Votre photo à deux apparaîtra ici ❤️</div>
+<p>« Certaines rencontres ne font pas de bruit… mais elles changent tout. Et toi, tu as changé tellement de choses. »</p>
+<p>Archive restaurée. Souvenir préservé. Personne à ne jamais oublier : Ömer.</p>
+</div>
+<button class="primary" onclick="go('c5')">Continuer</button>
+</section>
+
+<section id="c5">
+<div class="eyebrow">CHAPITRE 05 / CE QUE TU NE VOIS PAS TOUJOURS</div>
+<h2>Prends un instant pour toi</h2>
+<p>Vous avez passé tout ce temps à chercher des réponses dans des dossiers, des symboles et des mécanismes… Mais avez-vous déjà pris le temps de regarder la personne que vous êtes devenu ?</p>
+<div class="puzzle">
+<label>Une chose que tu as accomplie et dont tu es fier.</label><textarea id="proud1"></textarea>
+<label>Une qualité que tu as montrée récemment.</label><textarea id="proud2"></textarea>
+<label>Une difficulté que tu as réussi à affronter.</label><textarea id="proud3"></textarea>
+<button onclick="saveJournal()">Conserver mon journal</button>
+<p id="journalMsg" class="msg"></p>
+</div>
+<div class="paper">
+<p>J'aimerais que tu puisses te voir parfois avec mes yeux. Tu verrais quelqu'un qui avance, qui apprend, qui fait des efforts et qui mérite d'être fier de lui. Ne minimise jamais tout ce que tu accomplis, même les petites choses. Je suis fière de toi, mon amour. ❤️</p>
+</div>
+<button class="primary" id="finalBtn" disabled onclick="go('final')">Découvrir la dernière archive</button>
+</section>
+
+<section id="final">
+<div class="eyebrow">MISSION ACCOMPLIE</div>
+<h1>LA QUÊTE EST TERMINÉE.<br><em>MAIS L'HISTOIRE, ELLE, NE FAIT QUE COMMENCER.</em></h1>
+<div class="paper">
+<h2>À ÖMER ❤️</h2>
+<p>Une dernière chose t'attend ici…</p>
+<div class="photo">La lettre d'anniversaire originale sera ajoutée ici ❤️</div>
+<p class="tiny">Ta petite amoureuse ❤️</p>
+</div>
+<button class="primary" onclick="location.reload()">RECOMMENCER NOTRE HISTOIRE ❤️</button>
+</section>
+</main>
+<footer>UNE HISTOIRE À ÉCRIRE À DEUX · 06.12 ❤️</footer>
+
+<script>
+function go(id){document.querySelectorAll('main section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim()}
+let found={},digits=['4','8','1','8','2','6'],symbols=['♥','★','◆','☾','♧','✚'];
+document.getElementById('symbols').innerHTML=symbols.map((s,i)=>`<button class="symbol" id="sym${i}" onclick="reveal(${i})">${s}</button>`).join('');
+function reveal(i){if(found[i])return;found[i]=true;document.getElementById('sym'+i).textContent=digits[i];document.getElementById('sym'+i).classList.add('found');document.getElementById('found').textContent=Object.keys(found).length+' / 6';document.getElementById('digits').textContent=symbols.map((_,j)=>found[j]?digits[j]:'_').join(' ')}
+function check1(){let m=document.getElementById('msg1');if(Object.keys(found).length!==6){m.textContent='Il reste des symboles à retrouver.';return}if(document.getElementById('code1').value==='481826')go('c2');else m.textContent='Code incorrect. Reprenez l’ordre du protocole.'}
+let p2={};function answer(id,expected,msg,flag){if(norm(document.getElementById(id).value)===norm(expected)){p2[flag]=true;document.getElementById(msg).textContent='Transmission restaurée.';if(p2.p21&&p2.p22&&p2.p23)document.getElementById('next2').disabled=false}else document.getElementById(msg).textContent='Ce n’est pas encore la bonne transcription.'}
+function unlock(){if(document.getElementById('date').value==='080826'){document.getElementById('table').hidden=false;document.getElementById('dateMsg').textContent='Identification confirmée. Certaines dates ne s’oublient pas.'}else document.getElementById('dateMsg').textContent='Date incorrecte.'}
+
+let placed={},selected=null;document.getElementById('slots').innerHTML=['A','B','C','D','E'].map(s=>`<button id="slot${s}" onclick="put('${s}')">${s} : —</button>`).join('');
+document.getElementById('pieces').innerHTML=['01','02','03','04','05'].map(n=>`<button onclick="selectPiece('${n}')">Engrenage ${n}</button>`).join('');
+function selectPiece(n){selected=n}
+function put(s){if(selected){placed[s]=selected;document.getElementById('slot'+s).textContent=s+' : '+selected;selected=null}}
+let gearsOK=false,seqOK=false,matrixOK=false,lightsOK=false;
+function test3(){document.getElementById('next3').disabled=!(gearsOK&&seqOK&&matrixOK&&lightsOK)}
+function checkGears(){gearsOK=['01','03','02','04','05'].every((n,i)=>placed['ABCDE'[i]]===n);document.getElementById('gearMsg').textContent=gearsOK?'Mécanisme réactivé.':'Les engrenages ne sont pas encore à leur place.';test3()}
+function checkSeq(){seqOK=document.getElementById('s1').value.trim()==='●'&&document.getElementById('s2').value.replace(/\s/g,'')==='●●●●●';document.getElementById('seqMsg').textContent=seqOK?'Les séquences sont restaurées.':'Observez la répétition et la symétrie.';test3()}
+document.getElementById('choices').innerHTML=['▲','▲▲','●','●●','◆','◆◆'].map(x=>`<button onclick="pickMatrix('${x}')">${x}</button>`).join('');
+function pickMatrix(x){matrixOK=x==='●';document.getElementById('matrixMsg').textContent=matrixOK?'Bonne réponse. La matrice est complète.':'Ce n’est pas la bonne pièce.';test3()}
+let lamp=[0,0,0,0,0,0],pairs=[[0,1],[1,2],[2,3],[3,4],[4,5],[0,5]];
+document.getElementById('lamps').innerHTML=lamp.map((_,i)=>`<span id="lamp${i}">${i+1}</span>`).join('');
+document.getElementById('switches').innerHTML=['☀','☾','✦','◆','♧','♥'].map((x,i)=>`<button onclick="flip(${i})">${x}</button>`).join('');
+function flip(i){pairs[i].forEach(j=>lamp[j]^=1);lamp.forEach((v,j)=>document.getElementById('lamp'+j).classList.toggle('on',!!v));lightsOK=lamp.every(Boolean);document.getElementById('lightMsg').textContent=lightsOK?'Circuit réactivé !':'Continuez jusqu’à allumer les six lumières.';test3()}
+
+let portraitDigits={};let anomaly={0:'0',1:'6',2:'1',3:'2'};
+let portraitNames=['La rose','L’horloge','Le regard','Le chandelier','Le voyageur','La dame'];
+document.getElementById('portraits').innerHTML=portraitNames.map((x,i)=>`<button id="port${i}" onclick="portrait(${i})">PORTRAIT 0${i+1}<br>${x}</button>`).join('');
+function portrait(i){if(anomaly[i]!==undefined&&!portraitDigits[i]){portraitDigits[i]=anomaly[i];document.getElementById('port'+i).classList.add('hit');document.getElementById('portraitDigits').textContent=[0,1,2,3].map(j=>portraitDigits[j]??'_').join(' ')}else if(anomaly[i]===undefined)document.getElementById('portraitMsg').textContent='Ce portrait semble normal…'}
+function portraitCheck(){document.getElementById('portraitMsg').textContent=Object.keys(portraitDigits).length===4&&document.getElementById('portraitCode').value==='0612'?'Le portrait pivote et révèle un passage !':'Il manque des anomalies ou le code est incorrect.'}
+function mirrorCheck(){let s=norm(document.getElementById('mirror').value);let ok=s==='la verite se cache derriere le reflet';document.getElementById('mirrorMsg').textContent=ok?'Le miroir se fissure. Le passage apparaît.':'La phrase est encore inversée.'}
+function keyCheck(){document.getElementById('keyMsg').textContent=document.getElementById('key').value.trim().toUpperCase()==='CLE'?'Le passage secret est ouvert.':'Mot-clé incorrect.'}
+let mirrorState=[0,0,0,0];document.getElementById('mirrors').innerHTML=mirrorState.map((_,i)=>`<button id="m${i}" onclick="rotate(${i})">╲</button>`).join('');
+function rotate(i){mirrorState[i]^=1;document.getElementById('m'+i).textContent=mirrorState[i]?'╱':'╲';document.getElementById('laserMsg').textContent=mirrorState.every(x=>x===1)?'Le rayon atteint la serrure !':'Le rayon est dévié. Continuez.'}
+function saveJournal(){let v=['proud1','proud2','proud3'].map(id=>document.getElementById(id).value.trim());if(v.some(x=>!x)){document.getElementById('journalMsg').textContent='Remplis les trois réponses avant de continuer.';return}try{localStorage.setItem('omerJournal',JSON.stringify(v))}catch(e){}document.getElementById('journalMsg').textContent='Ton journal est conservé sur cet appareil.';document.getElementById('finalBtn').disabled=false}
+</script>
+</body>
+</html>
